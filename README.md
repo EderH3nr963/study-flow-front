@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudyFlow — Frontend (MVP)
 
-## Getting Started
+Aplicação web do **StudyFlow** para organização inteligente de estudos, gerenciamento de matérias, tópicos, sessões de estudo, revisões, simulados, dashboard de progresso e projeção de calendário.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack Principal
+
+- **Framework:** Next.js `16.5.1` (App Router + React `19.3.1`)
+- **Linguagem:** TypeScript
+- **Estilização:** Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **HTTP Client:** Axios (`withCredentials: true` + interceptor de refresh token)
+- **Editor Rich Text:** TipTap (`@tiptap/react`, `@tiptap/starter-kit`)
+- **Gráficos & Animações:** Recharts, GSAP, Lucide React
+- **Testes:** Vitest + Testing Library (`@testing-library/react`, `jsdom`)
+
+---
+
+## Funcionalidades do MVP
+
+- **Autenticação (`/login`, `/register`, `/forgot-password`, `/reset-password`):**
+  - Cadastro com confirmação de e-mail por código
+  - Login com suporte a autenticação em dois fatores (2FA)
+  - Renovação automática de sessão via `/api/auth/refresh`
+  - Recuperação e redefinição de senha
+- **Área Logada:**
+  - **Dashboard (`/dashboard`):** visão geral do progresso, matérias, tópicos, sessões de estudo e revisões
+  - **Calendário (`/calendar`):** projeções e acompanhamento de estudos/revisões/simulados
+  - **Configurações (`/settings`):** gerenciamento de perfil (nome, e-mail, senha), 2FA, configurações de estudo e sessões ativas
+
+---
+
+## Estrutura do Projeto
+
+```text
+study-flow-front/
+├── app/
+│   ├── (auth)/          # Rotas públicas de autenticação (login, register, forgot/reset password)
+│   ├── (dashboard)/     # Rotas autenticadas (dashboard, calendar, settings)
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/          # Componentes reutilizáveis da interface
+├── hooks/               # Custom hooks
+├── lib/                 # Utilitários e configurações de bibliotecas
+├── services/            # Integração com a API backend (Axios)
+├── tests/               # Testes automatizados (Vitest)
+├── types/               # Tipagens TypeScript
+├── utils/               # Funções auxiliares
+└── middleware.ts        # Controle de rotas/autenticação no Next.js
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variáveis de Ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variável | Descrição | Padrão |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | URL base da API backend | `http://localhost:8080` |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Como Executar Localmente
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Pré-requisitos
+- Node.js 20+
+- Backend do StudyFlow em execução (padrão `http://localhost:8080`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Instalação e execução
+```bash
+npm install
+npm run dev
+```
+Acesse `http://localhost:3000`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Scripts disponíveis
+- `npm run dev` — inicia o servidor de desenvolvimento
+- `npm run build` — gera o build de produção
+- `npm run start` — inicia o servidor de produção
+- `npm run lint` — executa o ESLint
+- `npm test` — executa os testes com Vitest (`vitest run`)

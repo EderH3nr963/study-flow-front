@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Dark theme (default) — warm orange identity */
+  --color-background: #090909;
+  --color-background-alt: #0d0d0d;
+  --color-surface: #111111;
+  --color-surface-card: #151412;
+  --color-surface-secondary: #181818;
+  --color-surface-input: #111010;
+  --color-surface-deep: #0f0e0d;
+  --color-surface-hover: #171513;
+  --color-surface-raised: #1b1916;
+  --color-surface-strong: #222222;
+  --color-surface-active: #25201a;
+  --color-surface-low: #201d19;
+  --color-border: #292929;
+  --color-border-warm: #302b26;
+  --color-border-subtle: #292622;
+  --color-border-soft: #2a2622;
+  --color-border-hover: #3d362f;
+  --color-border-low: #3b352f;
+  --color-border-secondary: #383838;
+  --color-track: #393129;
+  --color-text-main: #f5f5f5;
+  --color-text-strong: #f0ede8;
+  --color-text-warm: #a9a39b;
+  --color-text-low: #948d84;
+  --color-text-muted: #85817b;
+  --color-muted-soft: #68645f;
+  --color-muted-strong: #625e58;
+  --color-muted-ghost: #4a4641;
+  --color-accent-orange: #ff7518;
+  --color-hover-orange: #e9650d;
+  --color-accent-light: #ffad70;
+  --color-accent-medium: #ff9c50;
+  --color-accent-lighter: #ffd3ae;
+  --color-on-accent: #160f09;
+  --color-priority-normal: #8b9a5b;
+  --color-priority-normal-border: #6e7a4a;
+  --color-priority-normal-text: #c8d49a;
+  --color-priority-low: #5e5850;
+  --color-mock: #8b7cf6;
+  --color-mock-text: #c4baff;
+  --color-review: #38bdf8;
+  --color-review-text: #a5e4ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light theme overrides — orange remains the main accent */
+[data-theme="light"] {
+  --color-background: #ffffff;
+  --color-background-alt: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-card: #ffffff;
+  --color-surface-secondary: #f5f5f5;
+  --color-surface-input: #ffffff;
+  --color-surface-deep: #ffffff;
+  --color-surface-hover: #f7f5f2;
+  --color-surface-raised: #faf8f5;
+  --color-surface-strong: #eef0ef;
+  --color-surface-active: #eae7e2;
+  --color-surface-low: #f3f2f0;
+  --color-border: #e2ddda;
+  --color-border-warm: #e0d6cb;
+  --color-border-subtle: #e9e3da;
+  --color-border-soft: #e8e2d9;
+  --color-border-hover: #d2c7bc;
+  --color-border-low: #c8bfb4;
+  --color-border-secondary: #c9bfb4;
+  --color-track: #e2dad0;
+  --color-text-main: #1c1917;
+  --color-text-strong: #1c1917;
+  --color-text-warm: #57534e;
+  --color-text-low: #78716c;
+  --color-text-muted: #78716c;
+  --color-muted-soft: #948c83;
+  --color-muted-strong: #948c83;
+  --color-muted-ghost: #b8b1a8;
+  --color-text-secondary: #64748b;
+  --color-accent-orange: #f26f12;
+  --color-hover-orange: #c9560b;
+  --color-accent-light: #c9560b;
+  --color-accent-medium: #d15c07;
+  --color-accent-lighter: #b45309;
+  --color-on-accent: #1a0f05;
+  --color-priority-normal: #6f7f45;
+  --color-priority-normal-border: #9aa879;
+  --color-priority-normal-text: #46561f;
+  --color-priority-low: #b3aca4;
+  --color-mock: #7c6ef0;
+  --color-mock-text: #5443c9;
+  --color-review: #0284c7;
+  --color-review-text: #075985;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Editor de anotações (Tiptap) */
+.study-notes-editor {
+  min-height: 100%;
+  outline: none;
+  color: var(--color-text-main);
+}
+
+.study-notes-editor p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+
+.study-notes-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.study-notes-editor strong {
+  font-weight: 700;
+}
+
+.study-notes-editor em {
+  font-style: italic;
+}
+
+.study-notes-editor u {
+  text-decoration: underline;
+}
+
+.study-notes-editor ul,
+.study-notes-editor ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.study-notes-editor ul {
+  list-style: disc;
+}
+
+.study-notes-editor ol {
+  list-style: decimal;
+}
+
+.study-notes-editor li {
+  margin: 0.25rem 0;
+}
+
+.study-notes-editor li p {
+  margin: 0;
+}
+
+.study-notes-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--color-text-secondary);
+  opacity: 0.55;
+  pointer-events: none;
 }
