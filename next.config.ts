@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
+import { getBackendApiBaseUrl } from "./lib/backend-url";
 
-const backendUrl = (
-  process.env.API_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:8080"
-).replace(/\/+$/, "");
+const backendApiBaseUrl = getBackendApiBaseUrl();
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -12,7 +9,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: `${backendUrl}/api/:path*`,
+        destination: `${backendApiBaseUrl}/:path*`,
       },
     ];
   },

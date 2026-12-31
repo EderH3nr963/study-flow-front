@@ -55,7 +55,11 @@ study-flow-front/
 
 | Variável | Descrição | Padrão |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` (ou `API_URL`) | URL base do backend usada pelos rewrites de `/api/*` e pelo middleware; o navegador sempre chama a API pela mesma origem do frontend | `http://localhost:8080` |
+| `API_URL` (ou `NEXT_PUBLIC_API_URL`) | URL base do backend usada pelos rewrites de `/api/*` e pelo middleware; o navegador sempre chama a API pela mesma origem do frontend | `http://localhost:8080` |
+
+### Deploy na Vercel
+
+Os rewrites do Next.js são definidos em tempo de build. Configure `API_URL` (recomendado) nas variáveis de ambiente do projeto na Vercel com a URL pública do backend, por exemplo `https://studyflow-backend.onrender.com`, antes de gerar o deploy. Sem essa variável, o build usa `http://localhost:8080` como destino de `/api/*`, fazendo as chamadas de autenticação falharem com erro 500 no ambiente da Vercel. Após alterar a variável, é necessário fazer um novo deploy.
 
 ---
 
