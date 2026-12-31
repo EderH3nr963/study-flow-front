@@ -6,7 +6,9 @@ describe("api client", () => {
     expect(api.defaults.withCredentials).toBe(true);
   });
 
-  it("uses same-origin requests so API cookies are first-party", () => {
-    expect(api.defaults.baseURL).toBe("");
+  it("uses NEXT_PUBLIC_API_BASE_URL as the API base URL", () => {
+    expect(api.defaults.baseURL).toBe(
+      process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080",
+    );
   });
 });

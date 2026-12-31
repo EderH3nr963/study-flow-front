@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getBackendApiBaseUrl } from "@/lib/backend-url";
+import api from "@/services/api";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -23,15 +23,14 @@ export async function middleware(request: NextRequest) {
   let isAuthenticated = false;
 
   try {
-    const res = await fetch(`${getBackendApiBaseUrl()}/auth/verify-token`, {
-      method: "GET",
+    const res = await api.get("/api/auth/verify-token", {
       headers: {
         Cookie: request.headers.get("cookie") ?? "",
       },
-      cache: "no-store",
+      validateStatus: () => true,
     });
 
-    isAuthenticated = res.ok;
+    isAuthenticated = res.status >= 200 && res.status < 300;
   } catch (error) {
     console.error("Proxy Auth Check Error:", error);
   }
