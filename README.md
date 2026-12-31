@@ -55,7 +55,7 @@ study-flow-front/
 
 | Variável | Descrição | Padrão |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | URL base da API backend | `http://localhost:8080` |
+| `NEXT_PUBLIC_API_URL` (ou `API_URL`) | URL base do backend usada pelos rewrites de `/api/*` e pelo middleware; o navegador sempre chama a API pela mesma origem do frontend | `http://localhost:8080` |
 
 ---
 

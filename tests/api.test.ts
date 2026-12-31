@@ -6,7 +6,7 @@ describe("api client", () => {
     expect(api.defaults.withCredentials).toBe(true);
   });
 
-  it("points to the API base URL", () => {
-    expect(api.defaults.baseURL).toBe("http://localhost:8080");
+  it("uses same-origin requests so API cookies are first-party", () => {
+    expect(api.defaults.baseURL).toBe("");
   });
 });

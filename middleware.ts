@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import api from "@/services/api";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -22,20 +23,15 @@ export async function middleware(request: NextRequest) {
   let isAuthenticated = false;
 
   try {
-    const apiUrl =
-      process.env.API_URL ||
-      process.env.NEXT_PUBLIC_API_URL ||
-      "http://localhost:8080";
-
-    const res = await fetch(`${apiUrl}/api/auth/verify-token`, {
-      method: "GET",
+    const res = await api.get("/api/auth/verify-token", {
+      baseURL: request.nextUrl.origin,
       headers: {
         Cookie: request.headers.get("cookie") ?? "",
       },
-      cache: "no-store",
+      validateStatus: () => true,
     });
 
-    isAuthenticated = res.ok;
+    isAuthenticated = res.status >= 200 && res.status < 300;
   } catch (error) {
     console.error("Proxy Auth Check Error:", error);
   }
