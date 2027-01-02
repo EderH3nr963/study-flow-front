@@ -13,15 +13,15 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config;
 
-    const isAuthEndpoint = originalRequest.url?.includes("/api/auth/login") || 
-                            originalRequest.url?.includes("/api/auth/register") || 
-                            originalRequest.url?.includes("/api/auth/refresh");
+    const isAuthEndpoint = originalRequest.url?.includes("/auth/login") || 
+                            originalRequest.url?.includes("/auth/register") || 
+                            originalRequest.url?.includes("/auth/refresh");
 
     if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint) {
       originalRequest._retry = true;
 
       try {
-        await api.post("/api/auth/refresh");
+        await api.post("/auth/refresh");
         
         return api(originalRequest);
       } catch (refreshError) {

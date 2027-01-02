@@ -11,6 +11,5 @@ export function getBackendUrl(): string {
 }
 
 export function getBackendApiBaseUrl(): string {
-  const backendUrl = getBackendUrl();
-  return backendUrl.endsWith("/api") ? backendUrl : `${backendUrl}/api`;
+  return getBackendUrl();
 }

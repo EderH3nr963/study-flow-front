@@ -23,7 +23,7 @@ export async function middleware(request: NextRequest) {
 
   try {
     const backendUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
-    const res = await fetch(`${backendUrl.replace(/\/+$/, "")}/api/auth/verify-token`, {
+    const res = await fetch(`${backendUrl.replace(/\/+$/, "")}/auth/verify-token`, {
       method: "GET",
       headers: {
         Cookie: request.headers.get("cookie") ?? "",

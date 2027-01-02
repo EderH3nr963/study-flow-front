@@ -8,7 +8,7 @@ export interface DashboardSummary {
 
 export const dashboardService = {
   obterResumo: async (): Promise<DashboardSummary> => {
-    const response = await api.get<DashboardSummary>("/api/dashboard");
+    const response = await api.get<DashboardSummary>("/dashboard");
     return response.data;
   },
 };

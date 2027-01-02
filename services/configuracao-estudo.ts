@@ -7,7 +7,7 @@ import {
 export const configuracaoEstudoService = {
   obter: async (): Promise<StudyConfigResponse> => {
     const response = await api.get<StudyConfigResponse>(
-      "/api/study-config",
+      "/study-config",
     );
     return response.data;
   },
@@ -16,7 +16,7 @@ export const configuracaoEstudoService = {
     data: StudyConfigRequest,
   ): Promise<StudyConfigResponse> => {
     const response = await api.put<StudyConfigResponse>(
-      "/api/study-config",
+      "/study-config",
       data,
     );
     return response.data;

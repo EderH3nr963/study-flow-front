@@ -3,21 +3,21 @@ import { SubjectRequest, SubjectResponse } from "./types/api";
 
 export const materiaService = {
   listar: async (): Promise<SubjectResponse[]> => {
-    const response = await api.get<SubjectResponse[]>("/api/subjects");
+    const response = await api.get<SubjectResponse[]>("/subjects");
     return response.data;
   },
 
   criar: async (data: SubjectRequest): Promise<SubjectResponse> => {
-    const response = await api.post<SubjectResponse>("/api/subjects", data);
+    const response = await api.post<SubjectResponse>("/subjects", data);
     return response.data;
   },
 
   editar: async (id: string, data: SubjectRequest): Promise<SubjectResponse> => {
-    const response = await api.put<SubjectResponse>(`/api/subjects/${id}`, data);
+    const response = await api.put<SubjectResponse>(`/subjects/${id}`, data);
     return response.data;
   },
 
   arquivar: async (id: string): Promise<void> => {
-    await api.delete(`/api/subjects/${id}`);
+    await api.delete(`/subjects/${id}`);
   },
 };

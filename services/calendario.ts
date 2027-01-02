@@ -7,7 +7,7 @@ export const calendarioService = {
     ano: number,
   ): Promise<CalendarProjectionResponseDTO> => {
     const response = await api.get<CalendarProjectionResponseDTO>(
-      "/api/calendar/projection",
+      "/calendar/projection",
       {
         params: { month: mes, year: ano },
       },

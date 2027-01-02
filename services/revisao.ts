@@ -6,6 +6,6 @@ export const revisaoService = {
     id: string,
     data: ReviewCompletionRequestDTO,
   ): Promise<void> => {
-    await api.patch(`/api/reviews/${id}/complete`, data);
+    await api.patch(`/reviews/${id}/complete`, data);
   },
 };

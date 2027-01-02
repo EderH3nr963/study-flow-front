@@ -8,17 +8,17 @@ import {
 
 export const topicoService = {
   criar: async (data: TopicRequest): Promise<TopicResponse> => {
-    const response = await api.post<TopicResponse>("/api/topics", data);
+    const response = await api.post<TopicResponse>("/topics", data);
     return response.data;
   },
 
   editar: async (id: string, data: TopicRequest): Promise<TopicResponse> => {
-    const response = await api.put<TopicResponse>(`/api/topics/${id}`, data);
+    const response = await api.put<TopicResponse>(`/topics/${id}`, data);
     return response.data;
   },
 
   excluir: async (id: string): Promise<void> => {
-    await api.delete(`/api/topics/${id}`);
+    await api.delete(`/topics/${id}`);
   },
 
   mover: async (
@@ -26,7 +26,7 @@ export const topicoService = {
     data: MoveTopicRequest,
   ): Promise<MoveTopicResult> => {
     const response = await api.patch<MoveTopicResult>(
-      `/api/topics/${topicId}/move`,
+      `/topics/${topicId}/move`,
       data,
     );
     return response.data;
@@ -34,7 +34,7 @@ export const topicoService = {
 
   listar: async (subjectId: string): Promise<TopicResponse[]> => {
     const response = await api.get<TopicResponse[]>(
-      `/api/topics/subject/${subjectId}`,
+      `/topics/subject/${subjectId}`,
     );
     return response.data;
   },
